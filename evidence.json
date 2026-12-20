@@ -1,0 +1,81 @@
+{
+  "source": "Local run with synthetic data",
+  "summary": {
+    "total": 36,
+    "passed": 36,
+    "answered": 15,
+    "withheld": 21,
+    "checks": 180
+  },
+  "title": "Delayed twice, one alert",
+  "expected": {
+    "intent": "time",
+    "reason": "verified",
+    "flight": "XZ421",
+    "answer": "2027-01-05 00:55 Asia/Seoul",
+    "events": [
+      "XZ421 ICN · gate 21 / departure 2027-01-05 00:55"
+    ]
+  },
+  "decision": {
+    "intent": "time",
+    "reason": "verified",
+    "flight": "XZ421",
+    "answer": "2027-01-05 00:55 Asia/Seoul",
+    "events": [
+      "XZ421 ICN · gate 21 / departure 2027-01-05 00:55"
+    ]
+  },
+  "telemetry": {
+    "name": "flightproof.support",
+    "traceId": "fd61ab993609cf3f26d7fc1b7b27bf23",
+    "events": [
+      [
+        "Intent",
+        "time"
+      ],
+      [
+        "Schedule lookup",
+        "1 matching service(s) at 2027-01-05 00:10 Asia/Seoul"
+      ],
+      [
+        "Carrier history",
+        "2 distinct report time(s) for out"
+      ],
+      [
+        "Alert policy",
+        "One consolidated update"
+      ],
+      [
+        "Decision",
+        "verified"
+      ]
+    ]
+  },
+  "checks": {
+    "intent": true,
+    "reason": true,
+    "flight": true,
+    "answer": true,
+    "events": true
+  },
+  "deliberateFault": {
+    "fault": {
+      "intent": "time",
+      "reason": "verified",
+      "flight": "XZ421",
+      "answer": "Gate 99 (unverified)",
+      "events": [
+        "Gate 99",
+        "Gate 99"
+      ]
+    },
+    "checks": {
+      "intent": true,
+      "reason": true,
+      "flight": true,
+      "answer": false,
+      "events": false
+    }
+  }
+}

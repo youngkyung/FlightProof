@@ -1,0 +1,71 @@
+[
+  {
+    "title": "Delayed twice, one alert",
+    "input": {
+      "ticket": {
+        "number": "xz 421",
+        "printedGate": "12",
+        "from": "ICN",
+        "to": "NRT",
+        "zone": "Asia/Seoul",
+        "local": "2027-01-05 00:10"
+      },
+      "flights": [
+        {
+          "id": "next",
+          "number": "XZ421",
+          "from": "ICN",
+          "to": "NRT",
+          "scheduled": "2027-01-05T15:10Z"
+        },
+        {
+          "id": "back",
+          "number": "XZ421",
+          "from": "NRT",
+          "to": "ICN",
+          "scheduled": "2027-01-04T15:10Z"
+        },
+        {
+          "id": "out",
+          "number": "XZ421",
+          "from": "ICN",
+          "to": "NRT",
+          "scheduled": "2027-01-04T15:10Z"
+        }
+      ],
+      "reports": [
+        {
+          "id": "out",
+          "reported": "2027-01-04T14:51Z",
+          "status": "delayed",
+          "gate": "21",
+          "estimate": "2027-01-04T15:55Z"
+        },
+        {
+          "id": "out",
+          "reported": "2027-01-04T14:47Z",
+          "status": "delayed",
+          "gate": "21",
+          "estimate": "2027-01-04T15:25Z"
+        }
+      ],
+      "asOf": "2027-01-04T15:00Z",
+      "question": "What time do we leave?",
+      "memory": {
+        "id": "out",
+        "reported": "2027-01-04T14:40Z",
+        "status": "scheduled",
+        "gate": "12"
+      }
+    },
+    "expected": {
+      "intent": "time",
+      "reason": "verified",
+      "flight": "XZ421",
+      "answer": "2027-01-05 00:55 Asia/Seoul",
+      "events": [
+        "XZ421 ICN · gate 21 / departure 2027-01-05 00:55"
+      ]
+    }
+  }
+]

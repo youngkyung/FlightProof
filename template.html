@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlightProof · Flight support evaluation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#132f31;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1110px;padding:28px;margin:auto}header,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:21px;border-bottom:1px solid #ced7cf}strong{font-size:23px;letter-spacing:-1px}small,label{font-size:12px;font-weight:650;letter-spacing:1px;text-transform:uppercase}
+h1{margin:24px 0 6px;font-size:clamp(27px,4vw,44px);letter-spacing:-1.6px;line-height:1.16}p{margin:7px 0 15px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin:18px 0}section{min-width:0;background:white;padding:23px;border-radius:20px;border:1px solid #dce3dc;overflow-wrap:anywhere}
+.ticket{background:#103b39;color:#f6f6e9}.gold{color:#f3c687}h2{margin:12px 0 4px;font-size:27px;line-height:1.27}
+select,button,input{font:inherit;border:1px solid #bdc9c0;border-radius:11px;padding:10px 12px;color:inherit;background:white;max-width:100%}
+select{flex:1;min-width:0}button{cursor:pointer;font-size:14px;font-weight:600}button:hover{background:#edf7ef}
+.pass,.fail{padding:5px 12px;border-radius:30px;font-size:13px;font-weight:bold;background:#d8f3ce;color:#176044}.fail{background:#ffe4dd;color:#992919}
+.row{padding:9px 0;border-bottom:1px solid #dfe6df;display:flex;justify-content:space-between;gap:20px}.row b{font-size:14px}.row span{text-align:right}
+hr{border:0;border-top:1px dashed #71918b;margin:20px 0}details{margin:13px 0}summary{cursor:pointer;font-weight:600}
+pre{overflow:auto;font-size:13px;background:#eef1ed;padding:15px;border-radius:12px}#trace{margin-bottom:14px}
+form{margin-top:16px}input{width:70%}#response{white-space:pre-wrap}footer{font-size:13px;color:#526660}
+@media(max-width:740px){main{padding:16px}.grid{grid-template-columns:1fr}section{padding:17px}.row{font-size:14px}.bar select{flex-basis:100%}}
+</style>
+<main><header><strong>✈︎ &nbsp;FlightProof</strong><small>Future AGI &nbsp; / &nbsp; Local evaluation</small></header>
+<h1>Can we trust this flight update?</h1>
+<p id="summary"></p>
+<div class="bar"><label for="cases">Test case</label><select id="cases"></select><button id="next">Next case →</button></div>
+<div class="grid">
+<section class="ticket"><div class="bar"><small id="service" class="gold"></small><small>Synthetic ticket</small></div>
+<h2 id="route"></h2><div id="date"></div><hr><small class="gold" id="question"></small>
+<h2 id="answer"></h2><p id="why"></p><hr><small class="gold">Alert preview</small><p id="events"></p></section>
+<section><div class="bar"><small>Exact match · 5 checks</small><span id="verdict" role="status"></span></div>
+<div id="checks"></div><p id="note"></p><button id="fault">Inject wrong gate + duplicate alert</button></section></div>
+<section><small>Future AGI traceAI · local span</small><div id="trace"></div>
+<details><summary>Inspect evidence and reference answer</summary><pre id="evidence"></pre></details>
+<form id="ask" hidden><label for="query">Follow up on this ticket · English</label><p><input id="query" required maxlength="200" placeholder="What is my gate?"> <button>Ask</button></p><div id="response" role="status"></div></form></section>
+<footer><p>Simulated schedules and reports. No passenger records, real bookings or outbound alerts. Only the fixed test questions have reference labels.</p></footer></main>
+<script>
+const data=/*DATA*/
+const el=id=>document.getElementById(id)
+const set=(id,value)=>el(id).textContent=value
+let inject=false
+const select=el('cases')
+data.forEach((r,i)=>select.add(new Option(String(i+1).padStart(2,'0')+'   '+r.title,i)))
+select.selectedIndex=7
+set('summary',data.filter(r=>r.passed).length+' / '+data.length+' reference cases passed · Synthetic test suite')
+function row(parent,left,right) {
+  const div=document.createElement('div')
+  div.className='row'
+  for(const [tag,value] of [['b',left],['span',right]]) {
+    const child=document.createElement(tag);child.textContent=value;div.append(child)
+  }
+  el(parent).append(div)
+}
+function render() {
+  const r=data[select.selectedIndex],t=r.input.ticket,d=inject?r.bad:r.decision,c=inject?r.badChecks:r.checks
+  const pass=Object.values(c).every(Boolean)
+  set('route',t.from+'  →  '+t.to)
+  set('service',t.number.toUpperCase()||'No flight number')
+  set('date',t.local+' · '+t.zone)
+  set('question',r.input.question)
+  set('answer',d.answer??'Answer withheld')
+  set('why',inject?'Deliberate test error':(r.help || d.reason.replaceAll('_',' ')))
+  set('events',d.events.join('  |  ')||'No alert')
+  set('checks','');set('trace','')
+  set('verdict',pass?'PASS':'FAIL');el('verdict').className=pass?'pass':'fail'
+  for(const [name,ok] of Object.entries(c)) row('checks',name,ok?'✓ Match':'✕ Mismatch')
+  set('note',inject?'Fault injected after the agent ran. Original trace below.':'Compared with independently specified labels.')
+  set('fault',inject?'Restore agent output':'Inject wrong gate + duplicate alert')
+  row('trace',r.telemetry.name,r.telemetry.traceId.slice(0,12))
+  for(const [stage,detail] of r.telemetry.events) row('trace',stage,detail)
+  set('evidence',JSON.stringify({input:r.input,expected:r.expected,actual:d},null,2))
+  set('response','');el('query').value=''
+}
+select.onchange=()=>{inject=false;render()}
+el('next').onclick=()=>{select.selectedIndex=(select.selectedIndex+1)%data.length;select.onchange()}
+el('fault').onclick=()=>{inject=!inject;render()}
+el('ask').hidden=location.protocol!=='http:'
+el('ask').onsubmit=async e=>{
+  e.preventDefault()
+  const index=select.selectedIndex,question=el('query').value
+  try {
+    const resp=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({index,question})})
+    const {decision:d,help,telemetry}=await resp.json()
+    if(index===select.selectedIndex && question===el('query').value) set('response',(d.answer??'Answer withheld')+' · '+(help||d.reason.replaceAll('_',' '))+'\nNew alerts: '+d.events.length+' · traceAI '+telemetry.traceId.slice(0,12))
+  } catch {set('response','Local service unavailable.')}
+}
+render()
+</script></html>
