@@ -4,7 +4,9 @@
 
 **Future AGI Hacks · Track 04 · Customer support and experience**
 
-[Watch the 2 min 32 s demo](https://youtu.be/Iu5f512u-h0) · [English captions](docs/captions.srt) · [Sample decisions and trace](evidence.json)
+[Watch Gate 12 or Gate 21? · 2 min 32 s](https://youtu.be/jrbAEUPzvpQ) · [English captions](docs/captions.srt) · [Sample decisions and trace](evidence.json)
+
+The opening uses airport promotional footage and a screen recording of hi lobby on iOS with a sample ticket. At 0:28 the film switches to FlightProof, an independent prototype using simulated flight XZ421. This repository contains only the prototype, its tests and supporting material.
 
 ## Run it locally
 
@@ -28,16 +30,19 @@ Start at **08 · Delayed twice, one alert**. XZ421 is scheduled for 00:10 in Seo
 
 | Video | Action | Expected behavior |
 | --- | --- | --- |
-| 0:17 | Ask “Is gate 12 still correct?” | Gate 21. No repeat alert. |
-| 0:31 | Ask “What is my new departure time?” | 00:55 in Seoul. |
-| 0:41 | Ask “What time do I board?” | Withhold the answer. A departure estimate cannot establish a boarding time. |
-| 0:59 | Select **Inject wrong gate + duplicate alert** | The answer and event list both fail. At 1:10 restore the original output. |
-| 1:19 | Select case 01 | Reject the next day’s flight. |
-| 1:27 | Select case 05 and ask for the gate | Two services match. Prompt the traveler to confirm the flight. |
-| 1:50 | Select case 12 | Conflicting reports trigger a handoff suggestion. |
-| 2:00 | Compare cases 15 and 16 | A cancellation takes priority. A repeat produces no second alert. |
+| 0:14 | Watch the hi lobby iOS example | A sample ticket appears in the app, Home Screen widget and Lock Screen. |
+| 0:28 | Switch to FlightProof case 08 | Match XZ421 from Seoul to Tokyo using the local departure. |
+| 0:45 | Inspect the Future AGI trace | One matching service, two reports and one combined alert preview. |
+| 0:53 | Ask “Is gate 12 still correct?” | Gate 21. No repeat alert. |
+| 1:07 | Ask “What is my new departure time?” | 00:55 in Seoul. |
+| 1:17 | Ask “What time do I board?” | Withhold the answer. A departure estimate cannot establish a boarding time. |
+| 1:36 | Select **Inject wrong gate + duplicate alert** | The answer and event list both fail. At 1:46 restore the original output. |
+| 1:54 | Compare cases 15 and 16 | A cancellation takes priority. The repeat produces no second alert. |
+| 2:08 | Review the fixed evaluation | 15 responses and 21 expected abstentions across 36 cases. |
 
-The screen recording uses the running dashboard with synthetic data. Each typed question makes a fresh local request and inherits the original turn’s memory. It does not inherit any previous follow-up. The browser clears old answers on input and ignores a delayed response after the question or ticket changes. The fault switch compares two pre-evaluated outputs for the original question. It deliberately changes the answer and duplicates an event after the agent has run. The displayed trace always belongs to the unmodified decision.
+For additional cases, select **01** to reject tomorrow’s flight, **05** to try a missing flight number with two plausible services, or **12** to compare conflicting reports.
+
+The FlightProof section shows the running dashboard with synthetic data. Each typed question makes a fresh local request and inherits the original turn’s memory. It does not inherit any previous follow-up. The browser clears old answers on input and ignores a delayed response after the question or ticket changes. The fault switch compares two pre-evaluated outputs for the original question. It deliberately changes the answer and duplicates an event after the agent has run. The displayed trace always belongs to the unmodified decision.
 
 ## How it avoids unsupported answers
 

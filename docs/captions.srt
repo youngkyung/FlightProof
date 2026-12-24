@@ -1,101 +1,196 @@
 1
-00:00:00,800 --> 00:00:07,582
-Which gate can I trust? This is FlightProof, running
-locally with synthetic data for a flight from Seoul to
-Tokyo.
+00:00:00,670 --> 00:00:02,305
+Your ticket says gate 12.
 
 2
-00:00:09,600 --> 00:00:15,789
-The Future AGI trace shows a single flight match, two
-carrier reports, and one combined update.
+00:00:03,330 --> 00:00:05,465
+A delay moves you to gate 21.
 
 3
-00:00:17,300 --> 00:00:19,421
-I'll ask the agent which gate to use.
+00:00:06,670 --> 00:00:08,536
+Then an older message arrives.
 
 4
-00:00:22,400 --> 00:00:28,968
-It answers twenty one. The first alert already covered
-this change, so the follow up produces zero new
-alerts.
+00:00:10,230 --> 00:00:11,608
+Which way should you walk?
 
 5
-00:00:31,300 --> 00:00:33,420
-Now I'll ask for the departure time.
+00:00:14,040 --> 00:00:17,100
+[hi lobby on iOS] The app reads a sample
+boarding pass.
 
 6
-00:00:36,000 --> 00:00:40,118
-It's 12:55 a.m. in Seoul. The newest carrier report
-wins.
+00:00:17,570 --> 00:00:19,675
+Now the passenger asks when to leave.
 
 7
-00:00:41,300 --> 00:00:44,500
-[Typed question] What time do I board?
+00:00:20,060 --> 00:00:23,450
+The Home Screen widget shows a live
+countdown.
 
 8
-00:00:44,650 --> 00:00:50,550
-Boarding time is unavailable.
-The agent withholds the answer.
+00:00:23,730 --> 00:00:25,235
+Which gate can I trust?
 
 9
-00:00:52,700 --> 00:00:56,358
-The five checks on the right compare the original
-answer with a reference.
+00:00:25,640 --> 00:00:27,430
+How can we check that behaviour?
 
 10
-00:00:59,300 --> 00:01:06,874
-Let's inject a false gate and two identical alerts.
-The local Future AGI evaluator flags both the answer
-and the event list.
+00:00:28,010 --> 00:00:31,716
+FlightProof answers that question using
+evidence from the right flight.
 
 11
-00:01:10,100 --> 00:01:15,913
-I'll restore the output. All five checks pass again,
-and the alert preview shows one combined change.
+00:00:32,400 --> 00:00:35,001
+This is a local run with synthetic
+schedules.
 
 12
-00:01:19,400 --> 00:01:24,993
-In another test, tomorrow's flight has the same
-number. Matching the local date gives us gate twelve.
+00:00:35,001 --> 00:00:37,545
+We start with a flight from Seoul to
+Tokyo.
 
 13
-00:01:27,400 --> 00:01:32,253
-Take away the flight number, and two departures fit.
-The agent withholds the answer.
+00:00:38,120 --> 00:00:40,479
+Two delay reports arrive out of order.
 
 14
-00:01:35,000 --> 00:01:38,360
-Let's see what happens if the passenger asks for a
-gate anyway.
+00:00:40,479 --> 00:00:44,887
+The agent sorts by carrier reporting
+time, so the later estimate wins.
 
 15
-00:01:41,500 --> 00:01:45,526
-It asks them to confirm the flight with the airline.
-There is no new alert.
+00:00:45,600 --> 00:00:48,792
+The Future AGI trace shows a single
+flight match,
 
 16
-00:01:50,400 --> 00:01:57,319
-Two reports can also disagree at the same instant.
-Refusing to guess is the expected outcome here, so the
-case passes.
+00:00:48,792 --> 00:00:51,789
+two carrier reports, and one combined
+update.
 
 17
-00:02:00,400 --> 00:02:06,485
-When the flight is cancelled, the agent prioritizes
-the cancellation over a gate number. There's one
-alert.
+00:00:53,300 --> 00:00:55,421
+I'll ask the agent which gate to use.
 
 18
-00:02:09,500 --> 00:02:15,323
-Now the same cancellation comes in again. The status
-remains cancelled. The alert preview is empty.
+00:00:58,400 --> 00:00:59,714
+It answers twenty-one.
 
 19
-00:02:18,500 --> 00:02:26,365
-All thirty-six reference scenarios pass. These are
-synthetic tests, not live airline predictions. Clone
-FlightProof, follow
+00:00:59,714 --> 00:01:02,401
+The first alert already covered this
+change,
 
 20
-00:02:26,365 --> 00:02:28,859
-the README, and try your own question.
+00:01:02,401 --> 00:01:04,968
+so the follow-up produces zero new
+alerts.
+
+21
+00:01:07,300 --> 00:01:09,420
+Now I'll ask for the departure time.
+
+22
+00:01:12,000 --> 00:01:13,806
+It's 12:55 a.m. in Seoul.
+
+23
+00:01:13,806 --> 00:01:16,118
+The newest carrier report wins.
+
+24
+00:01:17,180 --> 00:01:20,390
+[Typed question] What time do I board?
+
+25
+00:01:20,940 --> 00:01:22,793
+The agent withholds the answer.
+
+26
+00:01:23,020 --> 00:01:26,850
+A departure estimate cannot establish a
+boarding time.
+
+27
+00:01:28,120 --> 00:01:29,440
+[Original output] All five checks match.
+
+28
+00:01:29,600 --> 00:01:33,420
+The Agent Learning Kit compares five
+outputs against reference labels.
+
+29
+00:01:35,180 --> 00:01:38,295
+Let's inject a false gate and two
+identical alerts.
+
+30
+00:01:38,295 --> 00:01:42,754
+The local Future AGI evaluator flags both
+the answer and the event list.
+
+31
+00:01:46,100 --> 00:01:47,481
+I'll restore the output.
+
+32
+00:01:47,481 --> 00:01:51,913
+All five checks pass again, and the alert
+preview shows one combined change.
+
+33
+00:01:54,340 --> 00:01:55,989
+When the flight is cancelled,
+
+34
+00:01:55,989 --> 00:01:59,345
+the agent prioritizes the cancellation
+over a gate number.
+
+35
+00:01:59,345 --> 00:02:00,425
+There's one alert.
+
+36
+00:02:01,370 --> 00:02:03,782
+Now the same cancellation comes in again.
+
+37
+00:02:03,782 --> 00:02:05,546
+The status remains cancelled.
+
+38
+00:02:05,546 --> 00:02:07,193
+The alert preview is empty.
+
+39
+00:02:08,250 --> 00:02:12,174
+Across thirty-six synthetic scenarios,
+all 180 checks pass.
+
+40
+00:02:12,174 --> 00:02:15,500
+Twenty-one cases deliberately withhold an
+answer.
+
+41
+00:02:15,500 --> 00:02:20,089
+These are regression tests, not an
+estimate of accuracy in the wild.
+
+42
+00:02:20,750 --> 00:02:23,672
+FlightProof gives passengers a useful
+next step,
+
+43
+00:02:23,672 --> 00:02:26,107
+even when the safest answer is to wait.
+
+44
+00:02:26,540 --> 00:02:30,795
+Clone FlightProof, follow the README, and
+try your own question.
