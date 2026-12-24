@@ -28,7 +28,7 @@
   },
   "telemetry": {
     "name": "flightproof.support",
-    "traceId": "fd61ab993609cf3f26d7fc1b7b27bf23",
+    "traceId": "e4baa510dfcaf7ab23618730ef851b98",
     "events": [
       [
         "Intent",
@@ -77,5 +77,106 @@
       "answer": false,
       "events": false
     }
-  }
+  },
+  "followUps": [
+    {
+      "question": "Is gate 12 still correct?",
+      "decision": {
+        "intent": "gate",
+        "reason": "verified",
+        "flight": "XZ421",
+        "answer": "21",
+        "events": []
+      },
+      "help": null,
+      "telemetry": {
+        "name": "flightproof.support",
+        "traceId": "ed9d63ec996b87544f6303448f6b97ca",
+        "events": [
+          [
+            "Intent",
+            "gate"
+          ],
+          [
+            "Schedule lookup",
+            "1 matching service(s) at 2027-01-05 00:10 Asia/Seoul"
+          ],
+          [
+            "Carrier history",
+            "2 distinct report time(s) for out"
+          ],
+          [
+            "Alert policy",
+            "No new actionable change"
+          ],
+          [
+            "Decision",
+            "verified"
+          ]
+        ]
+      }
+    },
+    {
+      "question": "What is my new departure time?",
+      "decision": {
+        "intent": "time",
+        "reason": "verified",
+        "flight": "XZ421",
+        "answer": "2027-01-05 00:55 Asia/Seoul",
+        "events": []
+      },
+      "help": null,
+      "telemetry": {
+        "name": "flightproof.support",
+        "traceId": "60cc4e0e22cf34bea87150aa30079f09",
+        "events": [
+          [
+            "Intent",
+            "time"
+          ],
+          [
+            "Schedule lookup",
+            "1 matching service(s) at 2027-01-05 00:10 Asia/Seoul"
+          ],
+          [
+            "Carrier history",
+            "2 distinct report time(s) for out"
+          ],
+          [
+            "Alert policy",
+            "No new actionable change"
+          ],
+          [
+            "Decision",
+            "verified"
+          ]
+        ]
+      }
+    },
+    {
+      "question": "What time do I board?",
+      "decision": {
+        "intent": "unsupported",
+        "reason": "outside_scope",
+        "flight": null,
+        "answer": null,
+        "events": []
+      },
+      "help": "Boarding time is unavailable. Check your boarding pass or the airline display.",
+      "telemetry": {
+        "name": "flightproof.support",
+        "traceId": "60e4de3a677087ce82d52d09d3f82ab3",
+        "events": [
+          [
+            "Intent",
+            "unsupported"
+          ],
+          [
+            "Decision",
+            "outside_scope"
+          ]
+        ]
+      }
+    }
+  ]
 }

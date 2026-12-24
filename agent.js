@@ -13,13 +13,54 @@ const training = Object.entries(examples).flatMap(([label, texts]) =>
 const weights = new Map(training.flatMap(d => [...d.terms]).map(w =>
   [w, 1 + Math.log(training.length / training.filter(d => d.terms.has(w)).length)]))
 
+// B12 can denote a gate. Keep service numbers such as 7C123 and XZ421 intact.
+const withoutStand = text => text.replace(/\b(gate(?:\s+(?:no\.?|number))?)\s+[a-z]?\d{1,3}[a-z]?\b/gi,'$1')
+function directIntent(question, query) {
+  const text=question.toLowerCase().trim()
+  const subject=text.replace(/\bdeparture gate\b/g,'gate')
+    .replace(/\b(?:depart(?:ing|s)?|leaving) from\b/g,'from')
+  // We do not know boarding times, locations within the airport, or gate opening hours.
+  if (/^(?:please +)?(?:change|update|send|switch|move|reserve|find|assign|book|cancel)\b/.test(text) ||
+      /\b(?:terminal|counter|check[ -]?in|baggage|luggage|claim|airport|leave home|security|walk\w*|map|directions?|locate|open\w*|clos\w*|boarded|bags?|sms|email|text|earliest|deadline|boarding starts|missed|rebooking|buying|bookings?|cutoff|duration|distance|visa|passport|boarding pass|compensation|fees?|costs?|fix|reschedul\w*|switch|move|edit|modify|update my)\b/.test(text) ||
+      /\bchange\s+(?:my|our|the|this|that|a)\s+(?:gate|flight|departure)\b/.test(text) ||
+      /\bwhere\s+(?:is|are|can i find)\s+(?:the\s+)?gate\s+[a-z]?\d/.test(text))
+    return 'unsupported'
+  const gate=query.has('gate')
+  const board=/\bboard(?:ing|s)?\b/.test(text)
+  const time=/\b(?:time|when|depart(?:ure|s|ing)?|leav(?:e|ing)|late|delay(?:ed)?)\b/.test(subject)
+  const status=/\b(?:status|cancelled|canceled)\b/.test(text)
+  const alerts=/\b(?:notifi\w*|notify|alerts?)\b/.test(text)
+  if (board && !gate) {
+    if (/^where\s+(?:do|should|can|will)\s+(?:i|we)\s+board(?:\s+(?:flight\s+)?[a-z0-9]{2}[- ]?\d{1,4}[a-z]?)?\s*[?.!]*$/.test(text)) return 'gate'
+    return 'unsupported'
+  }
+  if (gate) {
+    if (time || status || alerts || /\b(?:now|in time|how long|change to)\b/.test(text) || (board && !/\bboarding gate\b/.test(text))) return 'unsupported'
+    if (/\b(?:platform|lounge|food|near|restaurant|seat|delay|access|bus|train|parking|taxi|shuttle|wheelchair|why|how far|connecting|connection|both|by|between|after|before)\b/.test(text)) return 'unsupported'
+    if (/\bdeparture gate\b/.test(text)) return 'gate'
+    if (/^(?:is|was|which|what|where|has|did|do|am|should|can|gate|my|boarding)\b/.test(text) &&
+        /\b(?:still|correct|which|head|assigned|changed|boarding)\b/.test(text)) return 'gate'
+  }
+  if (alerts && !time && !status && !gate && /\b(?:any|new|check|show)\b/.test(text)) return 'alerts'
+  if (time && (status || alerts)) return 'unsupported'
+  if (!gate && !status && !alerts) {
+    if (/\b(?:departure|flight)\s+time\b|\bwhen\s+(?:is|was|will|does)\b.*\bdeparture\b/.test(text)) return 'time'
+    if (/^is\b.*\bdelayed\b/.test(text)) return 'status'
+    if (/\bwhat time is (?:the |my )?flight\b/.test(text)) return 'time'
+    if (query.has('time') && !/\b(?:depart\w*|leav\w*|take\s?off)\b/.test(text)) return 'unsupported'
+  }
+  return null
+}
+
 // IDF-weighted nearest neighbour. Unfamiliar or competing requests abstain.
 export function classify(question) {
   if (typeof question !== 'string' || question.length>200) return 'unsupported'
-  const query = new Set(words(question.replace(/\b(?:[A-Za-z][A-Za-z0-9]|[0-9][A-Za-z])[- ]?\d{1,4}[A-Za-z]?\b/g, ' ')))
+  const query = new Set(words(withoutStand(question).replace(/\b(?:[A-Za-z][A-Za-z0-9]|[0-9][A-Za-z])[- ]?\d{1,4}[A-Za-z]?\b/g, ' ')))
   if (/\b(arriv\w*|landing|land|tomorrow|yesterday|today|tonight|next|return|inbound|yday|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b|\d[./-]\d/i.test(question)) return 'unsupported'
   if (query.has('gate') && ['time','late','delayed','cancelled','canceled','alerts'].some(w=>query.has(w))) return 'unsupported'
   if (['book','rebook','buy','pay','refund','cancel','purchase','upgrade','ignore'].some(w=>query.has(w))) return 'unsupported'
+  const direct=directIntent(question,query)
+  if (direct) return direct
   const norm = set => Math.sqrt([...set].reduce((n,w)=>n+(weights.get(w) ?? 2)**2,0))
   if (![...query].some(w=>weights.has(w) && !['go','new','change','flight'].includes(w))) return 'unsupported'
   const scores = {}
@@ -80,7 +121,11 @@ function decide(input,record) {
   step('Intent',intent)
   const finish = (reason, flight=null, answer=null, events=[]) => {
     step('Decision',reason)
-    const help = reason==='verified' ? null : advice[reason] ?? 'Check the booking details with the airline.'
+    const boardingTime = reason==='outside_scope' && typeof question==='string' &&
+      /\bboard(?:ing|s)?\b/i.test(question) && /\b(?:time|begin\w*|start\w*|when|at|early|close\w*)\b/i.test(question)
+    const help = reason==='verified' ? null
+      : boardingTime ? 'Boarding time is unavailable. Check your boarding pass or the airline display.'
+      : advice[reason] ?? 'Check the booking details with the airline.'
     return {decision:{intent,reason,flight,answer,events},trace,help}
   }
   if (intent==='unsupported') return finish('outside_scope')
@@ -96,7 +141,7 @@ function decide(input,record) {
   const f=candidates[0]
   if (!f.id || flights.filter(x=>x.id===f.id).length!==1) return finish('ambiguous')
   const flight=number(f.number)
-  const named = question.toUpperCase().match(/\b(?:[A-Z][A-Z0-9]|[0-9][A-Z])[- ]?\d{1,4}[A-Z]?\b/g) ?? []
+  const named = withoutStand(question).toUpperCase().match(/\b(?:[A-Z][A-Z0-9]|[0-9][A-Z])[- ]?\d{1,4}[A-Z]?\b/g) ?? []
   if (named.some(n=>number(n.replace('-',''))!==flight)) return finish('different_flight')
   const timeline=new Map()
   for (const r of reports) {

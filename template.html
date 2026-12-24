@@ -13,7 +13,15 @@ select{flex:1;min-width:0}button{cursor:pointer;font-size:14px;font-weight:600}b
 .row{padding:9px 0;border-bottom:1px solid #dfe6df;display:flex;justify-content:space-between;gap:20px}.row b{font-size:14px}.row span{text-align:right}
 hr{border:0;border-top:1px dashed #71918b;margin:20px 0}details{margin:13px 0}summary{cursor:pointer;font-weight:600}
 pre{overflow:auto;font-size:13px;background:#eef1ed;padding:15px;border-radius:12px}#trace{margin-bottom:14px}
-form{margin-top:16px}input{width:70%}#response{white-space:pre-wrap}footer{font-size:13px;color:#526660}
+form{margin-top:20px;padding:18px 20px 16px;border-radius:16px;background:#eef5f1}
+input{flex:1;min-width:15ch}#ask p{display:flex;gap:10px;margin-bottom:12px}
+#ask button{background:#103b39;color:white;min-width:88px}
+#ask button:hover{background:#19524f}#response{min-height:80px}#response b{font-size:21px;display:block}
+#response span{font-size:15px;color:#3e5b57;display:block}#response .meta{font-weight:600;letter-spacing:.2px;font-size:14px;margin-top:3px}
+#response .withheld{color:#884525}#ask label{color:#145e56}
+#caseinfo{letter-spacing:0;text-transform:none;color:#49675e;font-size:14px}
+#summary{font-size:15px}#trace .row{padding:7px 0}
+footer{font-size:13px;color:#526660}
 @media(max-width:740px){main{padding:16px}.grid{grid-template-columns:1fr}section{padding:17px}.row{font-size:14px}.bar select{flex-basis:100%}}
 </style>
 <main><header><strong>✈︎ &nbsp;FlightProof</strong><small>Future AGI &nbsp; / &nbsp; Local evaluation</small></header>
@@ -28,7 +36,7 @@ form{margin-top:16px}input{width:70%}#response{white-space:pre-wrap}footer{font-
 <div id="checks"></div><p id="note"></p><button id="fault">Inject wrong gate + duplicate alert</button></section></div>
 <section><small>Future AGI traceAI · local span</small><div id="trace"></div>
 <details><summary>Inspect evidence and reference answer</summary><pre id="evidence"></pre></details>
-<form id="ask" hidden><label for="query">Follow up on this ticket · English</label><p><input id="query" required maxlength="200" placeholder="What is my gate?"> <button>Ask</button></p><div id="response" role="status"></div></form></section>
+<form id="ask" hidden><div class="bar"><label for="query">Follow up on this ticket · English</label><small id="caseinfo"></small></div><p><input id="query" required maxlength="200" placeholder="What is my gate?"> <button>Ask</button></p><div id="response" role="status"></div></form></section>
 <footer><p>Simulated schedules and reports. No passenger records, real bookings or outbound alerts. Only the fixed test questions have reference labels.</p></footer></main>
 <script>
 const data=/*DATA*/
@@ -65,20 +73,44 @@ function render() {
   row('trace',r.telemetry.name,r.telemetry.traceId.slice(0,12))
   for(const [stage,detail] of r.telemetry.events) row('trace',stage,detail)
   set('evidence',JSON.stringify({input:r.input,expected:r.expected,actual:d},null,2))
-  set('response','');el('query').value=''
+  set('caseinfo',(t.number.toUpperCase()||'No flight number')+' · '+t.from+' → '+t.to+' · '+t.local)
+  clearFollowUp()
+  el('query').value=''
 }
 select.onchange=()=>{inject=false;render()}
 el('next').onclick=()=>{select.selectedIndex=(select.selectedIndex+1)%data.length;select.onchange()}
 el('fault').onclick=()=>{inject=!inject;render()}
 el('ask').hidden=location.protocol!=='http:'
+let revision=0
+function clearFollowUp(){
+  revision++
+  set('response','')
+}
+el('query').oninput=clearFollowUp
 el('ask').onsubmit=async e=>{
   e.preventDefault()
-  const index=select.selectedIndex,question=el('query').value
+  const index=select.selectedIndex,question=el('query').value.trim(),request=++revision
+  if (!question) {set('response','Ask about this flight.');return}
+  set('response','Checking this ticket…')
   try {
     const resp=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({index,question})})
+    if (!resp.ok) throw Error('Follow-up unavailable')
     const {decision:d,help,telemetry}=await resp.json()
-    if(index===select.selectedIndex && question===el('query').value) set('response',(d.answer??'Answer withheld')+' · '+(help||d.reason.replaceAll('_',' '))+'\nNew alerts: '+d.events.length+' · traceAI '+telemetry.traceId.slice(0,12))
-  } catch {set('response','Local service unavailable.')}
+    if (request!==revision) return
+    set('response','')
+    const result=(tag,text,cls='')=>{
+      const node=document.createElement(tag)
+      node.textContent=text
+      node.className=cls
+      el('response').append(node)
+    }
+    const cancelled=d.answer==='cancelled'
+    const prefix=(!cancelled && d.intent==='gate')?'Gate ':(!cancelled && d.intent==='time')?'Departure · ':''
+    if (d.answer===null) result('b','Answer withheld','withheld')
+    else result('b',prefix+(cancelled?'Flight cancelled':d.answer))
+    if (help) result('span',help)
+    result('span','New alerts: '+d.events.length+'  ·  traceAI '+telemetry.traceId.slice(0,12),'meta')
+  } catch {if(request===revision) set('response','Local service unavailable.')}
 }
 render()
 </script></html>

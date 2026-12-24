@@ -1,0 +1,101 @@
+1
+00:00:00,800 --> 00:00:07,582
+Which gate can I trust? This is FlightProof, running
+locally with synthetic data for a flight from Seoul to
+Tokyo.
+
+2
+00:00:09,600 --> 00:00:15,789
+The Future AGI trace shows a single flight match, two
+carrier reports, and one combined update.
+
+3
+00:00:17,300 --> 00:00:19,421
+I'll ask the agent which gate to use.
+
+4
+00:00:22,400 --> 00:00:28,968
+It answers twenty one. The first alert already covered
+this change, so the follow up produces zero new
+alerts.
+
+5
+00:00:31,300 --> 00:00:33,420
+Now I'll ask for the departure time.
+
+6
+00:00:36,000 --> 00:00:40,118
+It's 12:55 a.m. in Seoul. The newest carrier report
+wins.
+
+7
+00:00:41,300 --> 00:00:44,500
+[Typed question] What time do I board?
+
+8
+00:00:44,650 --> 00:00:50,550
+Boarding time is unavailable.
+The agent withholds the answer.
+
+9
+00:00:52,700 --> 00:00:56,358
+The five checks on the right compare the original
+answer with a reference.
+
+10
+00:00:59,300 --> 00:01:06,874
+Let's inject a false gate and two identical alerts.
+The local Future AGI evaluator flags both the answer
+and the event list.
+
+11
+00:01:10,100 --> 00:01:15,913
+I'll restore the output. All five checks pass again,
+and the alert preview shows one combined change.
+
+12
+00:01:19,400 --> 00:01:24,993
+In another test, tomorrow's flight has the same
+number. Matching the local date gives us gate twelve.
+
+13
+00:01:27,400 --> 00:01:32,253
+Take away the flight number, and two departures fit.
+The agent withholds the answer.
+
+14
+00:01:35,000 --> 00:01:38,360
+Let's see what happens if the passenger asks for a
+gate anyway.
+
+15
+00:01:41,500 --> 00:01:45,526
+It asks them to confirm the flight with the airline.
+There is no new alert.
+
+16
+00:01:50,400 --> 00:01:57,319
+Two reports can also disagree at the same instant.
+Refusing to guess is the expected outcome here, so the
+case passes.
+
+17
+00:02:00,400 --> 00:02:06,485
+When the flight is cancelled, the agent prioritizes
+the cancellation over a gate number. There's one
+alert.
+
+18
+00:02:09,500 --> 00:02:15,323
+Now the same cancellation comes in again. The status
+remains cancelled. The alert preview is empty.
+
+19
+00:02:18,500 --> 00:02:26,365
+All thirty-six reference scenarios pass. These are
+synthetic tests, not live airline predictions. Clone
+FlightProof, follow
+
+20
+00:02:26,365 --> 00:02:28,859
+the README, and try your own question.
