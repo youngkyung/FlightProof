@@ -4,9 +4,11 @@
 
 **Future AGI Hacks · Track 04 · Customer support and experience**
 
-[Watch Gate 12 or Gate 21? · 2 min 32 s](https://youtu.be/jrbAEUPzvpQ) · [English captions](docs/captions.srt) · [Sample decisions and trace](evidence.json)
+[Watch Gate 12 or Gate 21? · 2 min 09 s](https://youtu.be/nA8HIuOkV5Q) · [English captions](docs/captions.srt) · [Sample decisions and trace](evidence.json)
 
-The opening uses airport promotional footage and a screen recording of hi lobby on iOS with a sample ticket. At 0:28 the film switches to FlightProof, an independent prototype using simulated flight XZ421. This repository contains only the prototype, its tests and supporting material.
+The film uses English on-screen explanations and optional captions. The opening pairs AI-generated airport scenes from our promotional footage with a hi lobby iOS screen recording using a sample ticket. At 0:28 the film switches to FlightProof, an independent prototype using simulated flight XZ421. This repository contains only the prototype, its tests and supporting material.
+
+Film music by ElectroAnimals, “Ambient Background Atmosphere” (Pixabay 591266).
 
 ## Run it locally
 
@@ -32,13 +34,13 @@ Start at **08 · Delayed twice, one alert**. XZ421 is scheduled for 00:10 in Seo
 | --- | --- | --- |
 | 0:14 | Watch the hi lobby iOS example | A sample ticket appears in the app, Home Screen widget and Lock Screen. |
 | 0:28 | Switch to FlightProof case 08 | Match XZ421 from Seoul to Tokyo using the local departure. |
-| 0:45 | Inspect the Future AGI trace | One matching service, two reports and one combined alert preview. |
-| 0:53 | Ask “Is gate 12 still correct?” | Gate 21. No repeat alert. |
-| 1:07 | Ask “What is my new departure time?” | 00:55 in Seoul. |
-| 1:17 | Ask “What time do I board?” | Withhold the answer. A departure estimate cannot establish a boarding time. |
-| 1:36 | Select **Inject wrong gate + duplicate alert** | The answer and event list both fail. At 1:46 restore the original output. |
-| 1:54 | Compare cases 15 and 16 | A cancellation takes priority. The repeat produces no second alert. |
-| 2:08 | Review the fixed evaluation | 15 responses and 21 expected abstentions across 36 cases. |
+| 0:40 | Inspect the Future AGI trace | One matching service, two reports and one combined alert preview. |
+| 0:48 | Ask “Is gate 12 still correct?” | Gate 21. No repeat alert. |
+| 0:57 | Ask “What is my new departure time?” | 00:55 in Seoul. |
+| 1:05 | Ask “What time do I board?” | Withhold the answer. A departure estimate cannot establish a boarding time. |
+| 1:20 | Select **Inject wrong gate + duplicate alert** | The answer and event list both fail. At 1:29 restore the original output. |
+| 1:35 | Compare cases 15 and 16 | A cancellation takes priority. The repeat produces no second alert. |
+| 1:47 | Review the fixed evaluation | 15 responses and 21 expected abstentions across 36 cases. |
 
 For additional cases, select **01** to reject tomorrow’s flight, **05** to try a missing flight number with two plausible services, or **12** to compare conflicting reports.
 
