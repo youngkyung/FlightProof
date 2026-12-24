@@ -4,7 +4,7 @@
 
 **Future AGI Hacks · Track 04 · Customer support and experience**
 
-[Watch the 2 min 32 s demo](https://drive.google.com/file/d/1YpqXDdc2LFcoNm2v54Ui1W4kkOzwH7QT/view) · [English captions](docs/captions.srt) · [Sample decisions and trace](evidence.json)
+[Watch the 2 min 32 s demo](https://youtu.be/Iu5f512u-h0) · [English captions](docs/captions.srt) · [Sample decisions and trace](evidence.json)
 
 ## Run it locally
 
