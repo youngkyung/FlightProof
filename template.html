@@ -35,6 +35,15 @@ footer{font-size:13px;color:#526660}
 #response .source{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#1d6655;font-weight:750}
 #ask{margin-top:4px}#ask label{font-size:13px}#ask .meta{font-size:13px}
 @media(max-width:500px){#ask{padding:14px}#ask p{gap:5px}#ask button{min-width:54px}#ask input{min-width:110px}header small{letter-spacing:0}header{gap:2px}select{width:100%}#trace .row{flex-wrap:wrap;gap:3px}#trace span{text-align:left}summary{line-height:1.3}section{padding:14px}}
+
+#desk{margin-top:14px}#desk .bar{gap:9px}#desk hr{margin:15px 0}
+#desk select{min-width:175px;font-size:15px}#desk label{letter-spacing:0}
+#desk #advice{margin:10px 0 3px;font-weight:620}#request{color:#38534c}
+#decisionBox{padding:14px;border-radius:10px;background:#e8f3e9;margin:8px 0}
+#decisionBox[data-mode=hold]{background:#fff1e0;color:#804222}
+#desk #approve{margin-top:10px}#desk #restart{color:#245449;background:transparent;border:0;text-decoration:underline;font-size:13px}
+#desk #packetText{font-variant-numeric:tabular-nums;font-size:13px}
+#ask #handoff{border-radius:10px;padding:16px;max-width:100%}
 </style>
 <main><header><strong>✈︎ &nbsp;FlightProof</strong><small id="mode">Future AGI &nbsp; / &nbsp; Local evaluation</small></header>
 <h1>Can we trust this flight update?</h1>
@@ -47,13 +56,26 @@ footer{font-size:13px;color:#526660}
 <section><div class="bar"><small>Exact match · 5 checks</small><span id="verdict" role="status"></span></div>
 <div id="checks"></div><p id="note"></p><button id="fault">Inject wrong gate + duplicate alert</button></section></div>
 <form id="ask" hidden><div class="bar"><label for="query">Follow up on this ticket · English</label><small id="caseinfo"></small></div><p><input id="query" required maxlength="200" autocomplete="off" placeholder="Which gate?"> <button>Ask</button></p><div id="choices"><button type="button" data-q="What gate was on my ticket?">Printed gate</button><button type="button" data-q="Is gate 12 still correct?">Current gate</button><button type="button" data-q="What is the original departure time?">Booked time</button><button type="button" data-q="What time do I board?">Boarding time</button></div>
-<p class="meta" id="scope"></p><div id="response"  role="status"></div><div id="handoff" hidden><b>Question for airport staff · unsent</b><p id="draft"></p></div></form>
+<p class="meta" id="scope"></p><div id="response"  role="status"></div><div id="handoff" hidden><b>Question for airport staff · unsent</b><p id="draft"></p><div id="desk" hidden>
+<div class="bar"><label for="preference">How can you ask?</label><select id="preference">
+<option value="desk">I can visit the desk</option><option value="stay">I can’t leave this gate</option><option value="written">I need a written reply</option>
+</select></div>
+<p id="advice"></p><div id="request"></div>
+<hr>
+<div class="bar"><label for="packet">Simulate a reply</label><select id="packet"></select>
+<button type="button" id="inspect">Check reply</button></div>
+<p class="meta" id="packetText"></p>
+<div id="decisionBox" hidden><b id="replyHeading" role="status"></b><div id="replyOutcome"></div>
+<button type="button" id="approve" hidden>Mark answered</button></div>
+<div class="bar"><span class="meta">Local demo · No messages sent</span><button type="button" id="restart">Reset conversation</button></div>
+</div>
+</div></form>
 <details id="ledger"><summary>Barcelona replay · which three updates should reach the traveler?</summary>
 <p id="comparison"></p><div id="packets"></div><p>Simulated timings in Barcelona. The comparison forwards each incoming report. FlightProof checks the issue time and remembers the last accepted report. No messages leave this device.</p></details>
 <section><small id="tracelabel">Future AGI traceAI · local span</small><div id="trace"></div>
 <details><summary>Inspect evidence and reference answer</summary><pre id="evidence"></pre></details>
 </section>
-<footer><p>Simulated schedules and reports. No passenger records, real bookings or outbound alerts. Only the fixed test questions have reference labels.</p></footer></main>
+<footer><p>Simulated schedules and reports. No passenger records, real bookings or outbound alerts. Only fixed scenarios and simulated reply sequences have reference labels.</p></footer></main>
 <script>
 const data=/*DATA*/
 const replay=/*REPLAY*/
@@ -61,6 +83,87 @@ const offline=/*ENGINE*/
 
 const el=id=>document.getElementById(id)
 const set=(id,value)=>el(id).textContent=value
+/*REPLY*/
+const desk=replyDesk(), packets=sampleReplies()
+let recent=null, previousReply=null, pending=null, selectedChannel='desk', context=null
+const reasons={
+  no_context:'No verified trip. Check your booking.',
+  wrong_context:'This reply belongs to a different request.',
+  wrong_leg:'Different departure. Check the route and booked date.',
+  wrong_evidence:'This does not confirm when boarding starts.',
+  outside_window:'This reply is out of date or not yet valid.',
+  gate_conflict:'The reply conflicts with the current gate.',
+  invalid_time:'No usable boarding time before departure.',
+  conflict:'Two times have the same issue time. Wait for a newer reply.'
+}
+for(const [label] of packets) el('packet').add(new Option(label))
+function resetConversation(){
+  recent=null
+  previousReply=null
+  pending=null
+  context=null
+  selectedChannel='desk'
+  el('preference').value=selectedChannel
+  el('packet').selectedIndex=0
+}
+function previewReply(){
+  const p=packets[el('packet').selectedIndex][1]
+  const stamp=(value,day=false)=>new Intl.DateTimeFormat('en-GB',{timeZone:context.zone,
+    ...(day?{day:'numeric',month:'short'}:{}),hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).format(new Date(value))
+  set('packetText','Sample only · '+p.number+' · '+p.from+' → '+p.to+' · booked '+stamp(p.scheduled,true)+
+    ' · '+(p.field==='departure'?'Departure':'Boarding')+' '+stamp(p.value,true)+' · issued '+stamp(p.issued)+' · '+context.zone)
+  // Keep an unverified timestamp visibly separate from the accepted answer.
+  pending=null
+  el('decisionBox').hidden=true
+  el('approve').hidden=true
+}
+function showRequest(){
+  const first=data[select.selectedIndex]
+  context=desk.open(first.input,first,selectedChannel)
+  el('desk').hidden=!context
+  if(!context)return
+  set('request',context.prompt)
+  set('advice',context.next)
+  if(recent)el('packet').selectedIndex=recent.index
+  previewReply()
+  if(recent){
+    pending=recent.result
+    displayReply()
+  }
+}
+el('preference').onchange=()=>{
+  selectedChannel=el('preference').value
+  showRequest()
+}
+el('packet').onchange=previewReply
+el('restart').onclick=()=>{resetConversation();showRequest()}
+function displayReply(){
+  const d=pending.decision
+  const ack=pending.state?.ack===true
+  el('decisionBox').hidden=false
+  el('approve').hidden=!d.answer||ack
+  set('replyHeading',!d.answer?'No answer shown':ack?'Marked answered':d.reason==='corrected'?'Correction · review again':'Matches this departure')
+  set('replyOutcome',d.answer?'Boarding · '+d.answer+' · simulated staff reply':reasons[d.reason])
+  el('decisionBox').dataset.mode=d.answer?'match':'hold'
+}
+el('inspect').onclick=()=>{
+  if(!context || el('desk').hidden || inject)return
+  const reply=packets[el('packet').selectedIndex][1]
+  pending=desk.check(context,reply,previousReply)
+  recent={index:el('packet').selectedIndex,result:pending}
+  if(pending.state)previousReply=pending.state
+  displayReply()
+}
+el('approve').onclick=()=>{
+  if(!context||!pending||pending.state!==previousReply||inject)return
+  const ack=desk.confirm(pending)
+  if(!ack)return
+  previousReply=ack
+  pending={...pending,state:ack}
+  recent={...recent,result:pending}
+  displayReply()
+}
+
 let inject=false
 const select=el('cases')
 data.forEach((r,i)=>select.add(new Option(String(i+1).padStart(2,'0')+'   '+r.title,i)))
@@ -97,7 +200,7 @@ function render() {
   el('query').value=''
   el('query').disabled=inject;for(const b of el('ask').querySelectorAll('button'))b.disabled=inject
 }
-select.onchange=()=>{inject=false;render()}
+select.onchange=()=>{resetConversation();inject=false;render()}
 el('next').onclick=()=>{select.selectedIndex=(select.selectedIndex+1)%data.length;select.onchange()}
 el('fault').onclick=()=>{inject=!inject;render()}
 el('ask').hidden=false
@@ -105,7 +208,7 @@ if(offline){
   set('mode','Offline demo · Synthetic data')
   set('tracelabel','Future AGI traceAI · recorded Node run')
 }
-set('scope',offline?'Runs here in your browser. Fixed checks and traces were recorded in Node.':'Each question runs locally. Only fixed scenarios have reference answers.')
+set('scope',offline?'Offline. Try Boarding time on case 08, then check a simulated staff reply. Traces were recorded in Node.':'Local demo. Try Boarding time on case 08, then check a simulated staff reply.')
 set('comparison',replay.naivePreviews+' incoming reports → '+replay.previews+' previews. One late report and two repeats are suppressed.')
 for(const packet of replay.rows){
   row('packets',packet.at, packet.observed.events[0] || (packet.observed.reason==='out_of_order'?'Old report · hold':'Repeat · silent'))
@@ -114,7 +217,7 @@ let revision=0
 function clearFollowUp(){
   revision++
   set('response','')
-  set('draft','');el('handoff').hidden=true
+  set('draft','');el('handoff').hidden=true;el('desk').hidden=true;context=null;pending=null
 }
 el('query').oninput=clearFollowUp
 for(const button of el('choices').querySelectorAll('button')){
@@ -149,19 +252,26 @@ el('ask').onsubmit=async e=>{
     const cancelled=d.answer==='cancelled'
     const prefix=(!cancelled && ['gate','ticketGate'].includes(d.intent))?'Gate ':(!cancelled && ['time','ticketTime'].includes(d.intent))?'Departure · ':''
     if (d.answer===null) {
-      result('b','Answer withheld','withheld')
+      const boardingDemo=index===7 && desk.question(question) && desk.open(data[index].input,data[index])
+      result('b',boardingDemo?'No boarding time in the flight report':'Answer withheld','withheld')
       if (!['different_flight','invalid_input','no_match','ambiguous','invalid_memory'].includes(d.reason) &&
           (d.reason!=='outside_scope'||help?.startsWith('Boarding time'))) {
         const t=data[index].input.ticket
         const detail=help?.startsWith('Boarding time')?'boarding time':d.intent==='gate'?'current departure gate':d.intent==='time'?'updated departure time':'flight status'
         set('draft','Could you confirm the '+detail+' for '+(t.number?.toUpperCase().replace(/\s/g,'')||'the flight')+' from '+t.from+' to '+t.to+', scheduled for '+t.local+' ('+t.zone+')?')
-        el('handoff').hidden=false
+        // Never turn an unrelated, cancelled or ambiguous request into a boarding-start query.
+        if(detail==='boarding time'){
+          if(desk.question(question)&&desk.open(data[index].input,data[index])){
+            el('handoff').hidden=false
+            if(index===7){set('draft','');showRequest()}
+          }
+        }else el('handoff').hidden=false
       }
     }else {
       result('span',source==='ticket'?'On the ticket · original':source==='schedule'?'Scheduled time':'Latest eligible report','source')
       result('b',prefix+(cancelled?'Flight cancelled':d.answer))
     }
-    if (help) result('span',help)
+    if (help && el('desk').hidden) result('span',help)
     result('span','New alerts: '+d.events.length+(offline?' · Computed in this browser':'  ·  traceAI '+telemetry.traceId.slice(0,12)),'meta')
   } catch {if(request===revision) set('response','Local service unavailable.')}
 }

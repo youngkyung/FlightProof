@@ -1,5 +1,7 @@
 import {createServer} from 'node:http'
 import {readFileSync,writeFileSync} from 'node:fs'
+import {replyDesk} from './replies.js'
+import {sampleReplies} from './case-replies.js'
 import {run} from './agent.js'
 import {replay} from './replay.js'
 import {evaluateCase,score} from './evaluate.js'
@@ -19,7 +21,8 @@ function report(portable=false) {
     // decision function, with no external requests and no fabricated span IDs.
     delete item.telemetry.traceId
   }
-  return template.replace('/*ENGINE*/',()=>engine)
+  return template.replace('/*REPLY*/',()=>replyDesk.toString()+'\n'+sampleReplies.toString())
+    .replace('/*ENGINE*/',()=>engine)
     .replace('/*REPLAY*/',()=>JSON.stringify(replay()))
     .replace('/*DATA*/',()=>JSON.stringify(data).replaceAll('<','\\u003c'))
 }

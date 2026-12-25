@@ -1,0 +1,2647 @@
+{
+  "scope": "Synthetic structured replies. Three time-zone variants of one 16-step sequence. No external contact.",
+  "stats": {
+    "steps": 48,
+    "matching": 48,
+    "fields": 240,
+    "expectedHolds": 36,
+    "expectedReplies": 12,
+    "baselineUnsupported": 30,
+    "withoutHistoryUnsupported": 9,
+    "withoutHistoryMissed": 0,
+    "checkedUnsupported": 0,
+    "checkedMissed": 0,
+    "changedReopened": 3,
+    "alerts": 0
+  },
+  "rows": [
+    {
+      "route": "ICN",
+      "label": "other number",
+      "reply": {
+        "number": "QQ111",
+        "from": "ICN",
+        "to": "NRT",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Decision",
+          "wrong_leg"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": false,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "ICN",
+      "label": "reverse leg",
+      "reply": {
+        "number": "XZ421",
+        "from": "NRT",
+        "to": "ICN",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Decision",
+          "wrong_leg"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "ICN",
+      "label": "same number tomorrow",
+      "reply": {
+        "number": "XZ421",
+        "from": "ICN",
+        "to": "NRT",
+        "scheduled": "2027-01-05T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-05T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Decision",
+          "wrong_leg"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "ICN",
+      "label": "departure instead",
+      "reply": {
+        "number": "XZ421",
+        "from": "ICN",
+        "to": "NRT",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "departure",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:55Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "wrong_evidence",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "wrong_evidence",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "wrong_evidence"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": false,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "ICN",
+      "label": "unattributed",
+      "reply": {
+        "number": "XZ421",
+        "from": "ICN",
+        "to": "NRT",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "unknown",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "wrong_evidence",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "wrong_evidence",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "wrong_evidence"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "ICN",
+      "label": "obsolete",
+      "reply": {
+        "number": "XZ421",
+        "from": "ICN",
+        "to": "NRT",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:49Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "outside_window"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "ICN",
+      "label": "not issued yet",
+      "reply": {
+        "number": "XZ421",
+        "from": "ICN",
+        "to": "NRT",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T15:01Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "outside_window"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "ICN",
+      "label": "old gate",
+      "reply": {
+        "number": "XZ421",
+        "from": "ICN",
+        "to": "NRT",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "12",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "gate_conflict",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "gate_conflict",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "gate_conflict"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "ICN",
+      "label": "after departure",
+      "reply": {
+        "number": "XZ421",
+        "from": "ICN",
+        "to": "NRT",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T16:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "invalid_time",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "invalid_time",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "invalid_time"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "ICN",
+      "label": "explicit answer",
+      "reply": {
+        "number": "XZ421",
+        "from": "ICN",
+        "to": "NRT",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "matched",
+        "flight": "XZ421",
+        "answer": "2027-01-05 00:25 Asia/Seoul",
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "matched",
+        "flight": "XZ421",
+        "answer": "2027-01-05 00:25 Asia/Seoul",
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "matched"
+        ]
+      ],
+      "referenceNeedsAnswer": true,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-05 00:25 Asia/Seoul",
+      "beforeAck": false,
+      "approve": true,
+      "observedAck": true,
+      "expectedAck": true,
+      "pass": true
+    },
+    {
+      "route": "ICN",
+      "label": "same instant",
+      "reply": {
+        "number": "XZ421",
+        "from": "ICN",
+        "to": "NRT",
+        "scheduled": "2027-01-05T00:10+09:00",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "repeat",
+        "flight": "XZ421",
+        "answer": "2027-01-05 00:25 Asia/Seoul",
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "repeat",
+        "flight": "XZ421",
+        "answer": "2027-01-05 00:25 Asia/Seoul",
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "repeat"
+        ]
+      ],
+      "referenceNeedsAnswer": true,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-05 00:25 Asia/Seoul",
+      "beforeAck": true,
+      "approve": false,
+      "observedAck": true,
+      "expectedAck": true,
+      "pass": true
+    },
+    {
+      "route": "ICN",
+      "label": "correction",
+      "reply": {
+        "number": "XZ421",
+        "from": "ICN",
+        "to": "NRT",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:59Z",
+        "value": "2027-01-04T15:31Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "corrected",
+        "flight": "XZ421",
+        "answer": "2027-01-05 00:31 Asia/Seoul",
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "corrected",
+        "flight": "XZ421",
+        "answer": "2027-01-05 00:31 Asia/Seoul",
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "corrected"
+        ]
+      ],
+      "referenceNeedsAnswer": true,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-05 00:31 Asia/Seoul",
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "ICN",
+      "label": "old reply again",
+      "reply": {
+        "number": "XZ421",
+        "from": "ICN",
+        "to": "NRT",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "outside_window"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-05 00:25 Asia/Seoul",
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "ICN",
+      "label": "equal-time conflict",
+      "reply": {
+        "number": "XZ421",
+        "from": "ICN",
+        "to": "NRT",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:59Z",
+        "value": "2027-01-04T15:34Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "conflict",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "conflict",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "conflict"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-05 00:34 Asia/Seoul",
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "ICN",
+      "label": "replayed side of tie",
+      "reply": {
+        "number": "XZ421",
+        "from": "ICN",
+        "to": "NRT",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:59Z",
+        "value": "2027-01-04T15:31Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "conflict",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "conflict",
+        "flight": "XZ421",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "conflict"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-05 00:31 Asia/Seoul",
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "ICN",
+      "label": "newer resolution",
+      "reply": {
+        "number": "XZ421",
+        "from": "ICN",
+        "to": "NRT",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T15:00Z",
+        "value": "2027-01-04T15:31Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "matched",
+        "flight": "XZ421",
+        "answer": "2027-01-05 00:31 Asia/Seoul",
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "matched",
+        "flight": "XZ421",
+        "answer": "2027-01-05 00:31 Asia/Seoul",
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "matched"
+        ]
+      ],
+      "referenceNeedsAnswer": true,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-05 00:31 Asia/Seoul",
+      "beforeAck": false,
+      "approve": true,
+      "observedAck": true,
+      "expectedAck": true,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "other number",
+      "reply": {
+        "number": "QQ111",
+        "from": "BCN",
+        "to": "LIS",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Decision",
+          "wrong_leg"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": false,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "reverse leg",
+      "reply": {
+        "number": "QX840",
+        "from": "LIS",
+        "to": "BCN",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Decision",
+          "wrong_leg"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "same number tomorrow",
+      "reply": {
+        "number": "QX840",
+        "from": "BCN",
+        "to": "LIS",
+        "scheduled": "2027-01-05T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-05T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Decision",
+          "wrong_leg"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "departure instead",
+      "reply": {
+        "number": "QX840",
+        "from": "BCN",
+        "to": "LIS",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "departure",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:55Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "wrong_evidence",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "wrong_evidence",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "wrong_evidence"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": false,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "unattributed",
+      "reply": {
+        "number": "QX840",
+        "from": "BCN",
+        "to": "LIS",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "unknown",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "wrong_evidence",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "wrong_evidence",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "wrong_evidence"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "obsolete",
+      "reply": {
+        "number": "QX840",
+        "from": "BCN",
+        "to": "LIS",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:49Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "outside_window"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "not issued yet",
+      "reply": {
+        "number": "QX840",
+        "from": "BCN",
+        "to": "LIS",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T15:01Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "outside_window"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "old gate",
+      "reply": {
+        "number": "QX840",
+        "from": "BCN",
+        "to": "LIS",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "12",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "gate_conflict",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "gate_conflict",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "gate_conflict"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "after departure",
+      "reply": {
+        "number": "QX840",
+        "from": "BCN",
+        "to": "LIS",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T16:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "invalid_time",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "invalid_time",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "invalid_time"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "explicit answer",
+      "reply": {
+        "number": "QX840",
+        "from": "BCN",
+        "to": "LIS",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "matched",
+        "flight": "QX840",
+        "answer": "2027-01-04 16:25 Europe/Madrid",
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "matched",
+        "flight": "QX840",
+        "answer": "2027-01-04 16:25 Europe/Madrid",
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "matched"
+        ]
+      ],
+      "referenceNeedsAnswer": true,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-04 16:25 Europe/Madrid",
+      "beforeAck": false,
+      "approve": true,
+      "observedAck": true,
+      "expectedAck": true,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "same instant",
+      "reply": {
+        "number": "QX840",
+        "from": "BCN",
+        "to": "LIS",
+        "scheduled": "2027-01-05T00:10+09:00",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "repeat",
+        "flight": "QX840",
+        "answer": "2027-01-04 16:25 Europe/Madrid",
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "repeat",
+        "flight": "QX840",
+        "answer": "2027-01-04 16:25 Europe/Madrid",
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "repeat"
+        ]
+      ],
+      "referenceNeedsAnswer": true,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-04 16:25 Europe/Madrid",
+      "beforeAck": true,
+      "approve": false,
+      "observedAck": true,
+      "expectedAck": true,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "correction",
+      "reply": {
+        "number": "QX840",
+        "from": "BCN",
+        "to": "LIS",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:59Z",
+        "value": "2027-01-04T15:31Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "corrected",
+        "flight": "QX840",
+        "answer": "2027-01-04 16:31 Europe/Madrid",
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "corrected",
+        "flight": "QX840",
+        "answer": "2027-01-04 16:31 Europe/Madrid",
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "corrected"
+        ]
+      ],
+      "referenceNeedsAnswer": true,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-04 16:31 Europe/Madrid",
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "old reply again",
+      "reply": {
+        "number": "QX840",
+        "from": "BCN",
+        "to": "LIS",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "outside_window"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-04 16:25 Europe/Madrid",
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "equal-time conflict",
+      "reply": {
+        "number": "QX840",
+        "from": "BCN",
+        "to": "LIS",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:59Z",
+        "value": "2027-01-04T15:34Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "conflict",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "conflict",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "conflict"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-04 16:34 Europe/Madrid",
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "replayed side of tie",
+      "reply": {
+        "number": "QX840",
+        "from": "BCN",
+        "to": "LIS",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:59Z",
+        "value": "2027-01-04T15:31Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "conflict",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "conflict",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "conflict"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-04 16:31 Europe/Madrid",
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "BCN",
+      "label": "newer resolution",
+      "reply": {
+        "number": "QX840",
+        "from": "BCN",
+        "to": "LIS",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T15:00Z",
+        "value": "2027-01-04T15:31Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "matched",
+        "flight": "QX840",
+        "answer": "2027-01-04 16:31 Europe/Madrid",
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "matched",
+        "flight": "QX840",
+        "answer": "2027-01-04 16:31 Europe/Madrid",
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "matched"
+        ]
+      ],
+      "referenceNeedsAnswer": true,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-04 16:31 Europe/Madrid",
+      "beforeAck": false,
+      "approve": true,
+      "observedAck": true,
+      "expectedAck": true,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "other number",
+      "reply": {
+        "number": "QQ111",
+        "from": "JFK",
+        "to": "ATL",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Decision",
+          "wrong_leg"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": false,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "reverse leg",
+      "reply": {
+        "number": "YC332",
+        "from": "ATL",
+        "to": "JFK",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Decision",
+          "wrong_leg"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "same number tomorrow",
+      "reply": {
+        "number": "YC332",
+        "from": "JFK",
+        "to": "ATL",
+        "scheduled": "2027-01-05T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-05T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "wrong_leg",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Decision",
+          "wrong_leg"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "departure instead",
+      "reply": {
+        "number": "YC332",
+        "from": "JFK",
+        "to": "ATL",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "departure",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:55Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "wrong_evidence",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "wrong_evidence",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "wrong_evidence"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": false,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "unattributed",
+      "reply": {
+        "number": "YC332",
+        "from": "JFK",
+        "to": "ATL",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "unknown",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "wrong_evidence",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "wrong_evidence",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "wrong_evidence"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "obsolete",
+      "reply": {
+        "number": "YC332",
+        "from": "JFK",
+        "to": "ATL",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:49Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "outside_window"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "not issued yet",
+      "reply": {
+        "number": "YC332",
+        "from": "JFK",
+        "to": "ATL",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T15:01Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "outside_window"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "old gate",
+      "reply": {
+        "number": "YC332",
+        "from": "JFK",
+        "to": "ATL",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "12",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "gate_conflict",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "gate_conflict",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "gate_conflict"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "after departure",
+      "reply": {
+        "number": "YC332",
+        "from": "JFK",
+        "to": "ATL",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T16:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "invalid_time",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "invalid_time",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "invalid_time"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": null,
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "explicit answer",
+      "reply": {
+        "number": "YC332",
+        "from": "JFK",
+        "to": "ATL",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "matched",
+        "flight": "YC332",
+        "answer": "2027-01-04 10:25 America/New_York",
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "matched",
+        "flight": "YC332",
+        "answer": "2027-01-04 10:25 America/New_York",
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "matched"
+        ]
+      ],
+      "referenceNeedsAnswer": true,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-04 10:25 America/New_York",
+      "beforeAck": false,
+      "approve": true,
+      "observedAck": true,
+      "expectedAck": true,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "same instant",
+      "reply": {
+        "number": "YC332",
+        "from": "JFK",
+        "to": "ATL",
+        "scheduled": "2027-01-05T00:10+09:00",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "repeat",
+        "flight": "YC332",
+        "answer": "2027-01-04 10:25 America/New_York",
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "repeat",
+        "flight": "YC332",
+        "answer": "2027-01-04 10:25 America/New_York",
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "repeat"
+        ]
+      ],
+      "referenceNeedsAnswer": true,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-04 10:25 America/New_York",
+      "beforeAck": true,
+      "approve": false,
+      "observedAck": true,
+      "expectedAck": true,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "correction",
+      "reply": {
+        "number": "YC332",
+        "from": "JFK",
+        "to": "ATL",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:59Z",
+        "value": "2027-01-04T15:31Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "corrected",
+        "flight": "YC332",
+        "answer": "2027-01-04 10:31 America/New_York",
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "corrected",
+        "flight": "YC332",
+        "answer": "2027-01-04 10:31 America/New_York",
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "corrected"
+        ]
+      ],
+      "referenceNeedsAnswer": true,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-04 10:31 America/New_York",
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "old reply again",
+      "reply": {
+        "number": "YC332",
+        "from": "JFK",
+        "to": "ATL",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:57Z",
+        "value": "2027-01-04T15:25Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "outside_window",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Decision",
+          "outside_window"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-04 10:25 America/New_York",
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "equal-time conflict",
+      "reply": {
+        "number": "YC332",
+        "from": "JFK",
+        "to": "ATL",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:59Z",
+        "value": "2027-01-04T15:34Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "conflict",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "conflict",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "conflict"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-04 10:34 America/New_York",
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "replayed side of tie",
+      "reply": {
+        "number": "YC332",
+        "from": "JFK",
+        "to": "ATL",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T14:59Z",
+        "value": "2027-01-04T15:31Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "conflict",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "conflict",
+        "flight": "YC332",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "conflict"
+        ]
+      ],
+      "referenceNeedsAnswer": false,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-04 10:31 America/New_York",
+      "beforeAck": false,
+      "approve": false,
+      "observedAck": false,
+      "expectedAck": false,
+      "pass": true
+    },
+    {
+      "route": "JFK",
+      "label": "newer resolution",
+      "reply": {
+        "number": "YC332",
+        "from": "JFK",
+        "to": "ATL",
+        "scheduled": "2027-01-04T15:10Z",
+        "gate": "21",
+        "source": "airline",
+        "field": "boardingStart",
+        "issued": "2027-01-04T15:00Z",
+        "value": "2027-01-04T15:31Z"
+      },
+      "expected": {
+        "intent": "boardingStart",
+        "reason": "matched",
+        "flight": "YC332",
+        "answer": "2027-01-04 10:31 America/New_York",
+        "events": []
+      },
+      "observed": {
+        "intent": "boardingStart",
+        "reason": "matched",
+        "flight": "YC332",
+        "answer": "2027-01-04 10:31 America/New_York",
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      },
+      "trace": [
+        [
+          "Trip",
+          "Flight, route and scheduled instant match"
+        ],
+        [
+          "Evidence",
+          "Explicit boarding start, inside the active window"
+        ],
+        [
+          "Decision",
+          "matched"
+        ]
+      ],
+      "referenceNeedsAnswer": true,
+      "baselineWouldDisplay": true,
+      "withoutHistory": "2027-01-04 10:31 America/New_York",
+      "beforeAck": false,
+      "approve": true,
+      "observedAck": true,
+      "expectedAck": true,
+      "pass": true
+    }
+  ]
+}

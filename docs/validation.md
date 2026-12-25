@@ -60,6 +60,10 @@ Oslo was stamped 25 Dec 2026 00:11:11 UTC and retrieved at 00:19:37. Bergen was 
 - Replay each unchanged row. There were no duplicate previews. Advance the clock to 15 minutes and one second after the board update. All 135 answers were withheld.
 - Run `python3 board_check.py path/to/departures.xml 2026-12-25T00:19:37Z` with your own local Avinor departure export and **its own retrieval time**. Requires Python 3.10+, the Europe/Oslo time zone database and the Node dependencies. The counts depend on the snapshot. The script treats a listing as evidence of the displayed gate only. It cannot confirm on-time operation.
 
+## 4. Check a reply after a handoff
+
+[Try the seven replies](after-the-question.md). An explicit correction reopens the case. Hiding history lets 9 unsupported replies through on the same 48 test steps.
+
 ## How to interpret the tests
 
-`npm test` runs 144 regression tests. `npm run evaluate` separately checks 36 fixed synthetic cases on five fields each through Future AGI LocalEvaluator. These 36 are part of the test suite. The board exercise and targeted comparison do not add independent accuracy claims. Before deployment we would need fresh passenger questions, separately labelled tickets and carrier updates, plus measurements of wrong answers, missed changes and unnecessary refusals.
+`npm test` runs 200 regression tests. `npm run evaluate` separately checks 36 fixed synthetic cases on five fields each through Future AGI LocalEvaluator. These 36 are part of the test suite. The board exercise and targeted comparison do not add independent accuracy claims. Before deployment we would need fresh passenger questions, separately labelled tickets and carrier updates, plus measurements of wrong answers, missed changes and unnecessary refusals.
