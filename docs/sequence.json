@@ -1,0 +1,177 @@
+{
+  "description": "Synthetic Barcelona sequence. No messages sent.",
+  "rows": [
+    {
+      "at": "09:12",
+      "issued": "2027-01-12T08:11Z",
+      "naive": "C7",
+      "expected": {
+        "flight": "QX840",
+        "reason": "verified",
+        "answer": "C7",
+        "events": [
+          "QX840 BCN · gate C7 / departure 2027-01-12 11:05"
+        ],
+        "intent": "gate"
+      },
+      "observed": {
+        "intent": "gate",
+        "reason": "verified",
+        "flight": "QX840",
+        "answer": "C7",
+        "events": [
+          "QX840 BCN · gate C7 / departure 2027-01-12 11:05"
+        ]
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      }
+    },
+    {
+      "at": "09:13",
+      "issued": "2027-01-12T08:08Z",
+      "naive": "B12",
+      "expected": {
+        "flight": "QX840",
+        "reason": "out_of_order",
+        "answer": null,
+        "events": [],
+        "intent": "gate"
+      },
+      "observed": {
+        "intent": "gate",
+        "reason": "out_of_order",
+        "flight": "QX840",
+        "answer": null,
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      }
+    },
+    {
+      "at": "09:14",
+      "issued": "2027-01-12T08:11Z",
+      "naive": "C7",
+      "expected": {
+        "flight": "QX840",
+        "reason": "verified",
+        "answer": "C7",
+        "events": [],
+        "intent": "gate"
+      },
+      "observed": {
+        "intent": "gate",
+        "reason": "verified",
+        "flight": "QX840",
+        "answer": "C7",
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      }
+    },
+    {
+      "at": "09:17",
+      "issued": "2027-01-12T08:17Z",
+      "naive": "B12",
+      "expected": {
+        "flight": "QX840",
+        "reason": "verified",
+        "answer": "B12",
+        "events": [
+          "QX840 BCN · gate B12"
+        ],
+        "intent": "gate"
+      },
+      "observed": {
+        "intent": "gate",
+        "reason": "verified",
+        "flight": "QX840",
+        "answer": "B12",
+        "events": [
+          "QX840 BCN · gate B12"
+        ]
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      }
+    },
+    {
+      "at": "09:19",
+      "issued": "2027-01-12T08:19Z",
+      "naive": "cancelled",
+      "expected": {
+        "flight": "QX840",
+        "reason": "verified",
+        "answer": "cancelled",
+        "events": [
+          "QX840 BCN · cancelled"
+        ],
+        "intent": "gate"
+      },
+      "observed": {
+        "intent": "gate",
+        "reason": "verified",
+        "flight": "QX840",
+        "answer": "cancelled",
+        "events": [
+          "QX840 BCN · cancelled"
+        ]
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      }
+    },
+    {
+      "at": "09:20",
+      "issued": "2027-01-12T08:19Z",
+      "naive": "cancelled",
+      "expected": {
+        "flight": "QX840",
+        "reason": "verified",
+        "answer": "cancelled",
+        "events": [],
+        "intent": "gate"
+      },
+      "observed": {
+        "intent": "gate",
+        "reason": "verified",
+        "flight": "QX840",
+        "answer": "cancelled",
+        "events": []
+      },
+      "checks": {
+        "intent": true,
+        "reason": true,
+        "flight": true,
+        "answer": true,
+        "events": true
+      }
+    }
+  ],
+  "passed": 6,
+  "previews": 3,
+  "naivePreviews": 6,
+  "naiveWrongOrUnsupported": 1
+}

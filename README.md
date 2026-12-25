@@ -10,6 +10,14 @@ The film uses English on-screen explanations and optional captions. The opening 
 
 Film music by ElectroAnimals, “Ambient Background Atmosphere” (Pixabay 591266).
 
+## Try it before installing anything
+
+[Download the self-contained demo](https://github.com/youngkyung/FlightProof/raw/refs/heads/main/docs/index.html) and open it in a browser. On **08**, ask **What gate was on my ticket?** Then ask **Is gate 12 still correct?** The original ticket says 12. The latest valid report says 21. Ask **When does boarding start?** The agent withholds an unsupported answer and prepares a question you can show airport staff.
+
+[Inspect the tests and their limits](docs/validation.md) · [Read the six-update replay](docs/sequence.json)
+
+These additions follow the film. The browser runs the decision logic locally, even without a connection. The 36 reference checks and initial traces come from the Node run used to build the file. For new Future AGI traces and evaluations, run the project below.
+
 ## Run it locally
 
 Use Node.js 22 or later and npm. The first installation downloads dependencies from npm. The app and tests run locally without API keys, accounts or airline connections.
@@ -21,10 +29,11 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm test
 npm run evaluate
 npm run demo
+node replay.js
 npm start
 ```
 
-Open [the dashboard](http://127.0.0.1:4391) on the same computer. Stop it with Ctrl+C. For an offline report, run `node server.js --report` and open FlightProof.html. Only the local server accepts typed follow-ups.
+Open [the dashboard](http://127.0.0.1:4391) on the same computer. Stop it with Ctrl+C. To regenerate the portable demo, run `node server.js --web` and open docs/index.html. Both versions accept typed questions.
 
 ## Try the questions from the video
 
@@ -44,7 +53,7 @@ Start at **08 · Delayed twice, one alert**. XZ421 is scheduled for 00:10 in Seo
 
 For additional cases, select **01** to reject tomorrow’s flight, **05** to try a missing flight number with two plausible services, or **12** to compare conflicting reports.
 
-The FlightProof section shows the running dashboard with synthetic data. Each typed question makes a fresh local request and inherits the original turn’s memory. It does not inherit any previous follow-up. The browser clears old answers on input and ignores a delayed response after the question or ticket changes. The fault switch compares two pre-evaluated outputs for the original question. It deliberately changes the answer and duplicates an event after the agent has run. The displayed trace always belongs to the unmodified decision.
+The FlightProof section shows the running dashboard with synthetic data. Each typed question in the server version makes a fresh local request and inherits the original turn’s memory. It does not inherit any previous follow-up. The browser clears old answers on input and ignores a delayed response after the question or ticket changes. The fault switch compares two pre-evaluated outputs for the original question. It deliberately changes the answer and duplicates an event after the agent has run. The displayed trace always belongs to the unmodified decision.
 
 ## How it avoids unsupported answers
 
@@ -57,7 +66,9 @@ English intent guards separate boarding from departure, gate identifiers from fl
 | Fixed reference scenarios | 36 | Five comparisons per case, including date, ambiguity, delay, conflict and cancellation scenarios |
 | Additional original tests | 12 | Mutations, state transitions, trace hygiene and deduplication |
 | Follow-up regression tests | 63 | 57 question variants and six checks for ambiguous, stale, conflicting, missing or cancelled evidence |
-| Total | **111** | All passing in the recorded revision |
+| New questions about the original ticket and the current report | 24 | Is the traveler asking about the correct flight, location, time and source? |
+| Additional safety checks | 9 | First alert, missing fields, other document times, cancellation, replay and board semantics |
+| Total | **144** | 111 in the filmed revision and 33 additional tests |
 
 - [Future AGI Agent Learning Kit](https://docs.futureagi.com/docs/agent-learning-kit/evals) runs LocalEvaluator in strict mode. It checks intent, reason, flight, answer and the ordered alert list, including duplicates. The 36 fixed scenarios produced **180 matching fields**, with 15 supported answers and 21 expected abstentions. The dashboard counts only these 36 references. Unscripted questions have no automatic reference score.
 - [Future AGI traceAI](https://github.com/future-agi/traceAI) records local decision events in an OpenTelemetry span. The in-memory exporter is cleared after every run. Trace IDs change between runs.

@@ -23,8 +23,20 @@ input{flex:1;min-width:15ch}#ask p{display:flex;gap:10px;margin-bottom:12px}
 #summary{font-size:15px}#trace .row{padding:7px 0}
 footer{font-size:13px;color:#526660}
 @media(max-width:740px){main{padding:16px}.grid{grid-template-columns:1fr}section{padding:17px}.row{font-size:14px}.bar select{flex-basis:100%}}
+[hidden]{display:none!important}
+#ask p{flex-wrap:wrap}#ask button{min-height:42px}#ask input{max-width:100%}
+#choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#choices button{background:white;color:#103b39;font-size:13px;min-width:0;padding:8px 12px}
+#choices button:hover{background:#e1f2e8}#choices button:focus-visible{outline:3px solid #96712c}
+#response{min-height:0}#handoff{font-size:15px;max-width:680px;border-left:3px solid #d59a44;padding:8px 16px;background:#fff}
+#handoff p{user-select:all;margin-bottom:6px}#ledger summary{padding:6px 0}#ledger{margin-top:20px}
+#ledger b,#ledger span{overflow-wrap:anywhere}#ledger .row span{text-align:left}
+#caseinfo{font-size:13px}#date{overflow-wrap:anywhere}
+#response .source{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#1d6655;font-weight:750}
+#ask{margin-top:4px}#ask label{font-size:13px}#ask .meta{font-size:13px}
+@media(max-width:500px){#ask{padding:14px}#ask p{gap:5px}#ask button{min-width:54px}#ask input{min-width:110px}header small{letter-spacing:0}header{gap:2px}select{width:100%}#trace .row{flex-wrap:wrap;gap:3px}#trace span{text-align:left}summary{line-height:1.3}section{padding:14px}}
 </style>
-<main><header><strong>✈︎ &nbsp;FlightProof</strong><small>Future AGI &nbsp; / &nbsp; Local evaluation</small></header>
+<main><header><strong>✈︎ &nbsp;FlightProof</strong><small id="mode">Future AGI &nbsp; / &nbsp; Local evaluation</small></header>
 <h1>Can we trust this flight update?</h1>
 <p id="summary"></p>
 <div class="bar"><label for="cases">Test case</label><select id="cases"></select><button id="next">Next case →</button></div>
@@ -34,12 +46,19 @@ footer{font-size:13px;color:#526660}
 <h2 id="answer"></h2><p id="why"></p><hr><small class="gold">Alert preview</small><p id="events"></p></section>
 <section><div class="bar"><small>Exact match · 5 checks</small><span id="verdict" role="status"></span></div>
 <div id="checks"></div><p id="note"></p><button id="fault">Inject wrong gate + duplicate alert</button></section></div>
-<section><small>Future AGI traceAI · local span</small><div id="trace"></div>
+<form id="ask" hidden><div class="bar"><label for="query">Follow up on this ticket · English</label><small id="caseinfo"></small></div><p><input id="query" required maxlength="200" autocomplete="off" placeholder="Which gate?"> <button>Ask</button></p><div id="choices"><button type="button" data-q="What gate was on my ticket?">Printed gate</button><button type="button" data-q="Is gate 12 still correct?">Current gate</button><button type="button" data-q="What is the original departure time?">Booked time</button><button type="button" data-q="What time do I board?">Boarding time</button></div>
+<p class="meta" id="scope"></p><div id="response"  role="status"></div><div id="handoff" hidden><b>Question for airport staff · unsent</b><p id="draft"></p></div></form>
+<details id="ledger"><summary>Barcelona replay · which three updates should reach the traveler?</summary>
+<p id="comparison"></p><div id="packets"></div><p>Simulated timings in Barcelona. The comparison forwards each incoming report. FlightProof checks the issue time and remembers the last accepted report. No messages leave this device.</p></details>
+<section><small id="tracelabel">Future AGI traceAI · local span</small><div id="trace"></div>
 <details><summary>Inspect evidence and reference answer</summary><pre id="evidence"></pre></details>
-<form id="ask" hidden><div class="bar"><label for="query">Follow up on this ticket · English</label><small id="caseinfo"></small></div><p><input id="query" required maxlength="200" placeholder="What is my gate?"> <button>Ask</button></p><div id="response" role="status"></div></form></section>
+</section>
 <footer><p>Simulated schedules and reports. No passenger records, real bookings or outbound alerts. Only the fixed test questions have reference labels.</p></footer></main>
 <script>
 const data=/*DATA*/
+const replay=/*REPLAY*/
+const offline=/*ENGINE*/
+
 const el=id=>document.getElementById(id)
 const set=(id,value)=>el(id).textContent=value
 let inject=false
@@ -70,32 +89,55 @@ function render() {
   for(const [name,ok] of Object.entries(c)) row('checks',name,ok?'✓ Match':'✕ Mismatch')
   set('note',inject?'Fault injected after the agent ran. Original trace below.':'Compared with independently specified labels.')
   set('fault',inject?'Restore agent output':'Inject wrong gate + duplicate alert')
-  row('trace',r.telemetry.name,r.telemetry.traceId.slice(0,12))
+  row('trace',r.telemetry.name,r.telemetry.traceId?.slice(0,12)??'Recorded events')
   for(const [stage,detail] of r.telemetry.events) row('trace',stage,detail)
   set('evidence',JSON.stringify({input:r.input,expected:r.expected,actual:d},null,2))
   set('caseinfo',(t.number.toUpperCase()||'No flight number')+' · '+t.from+' → '+t.to+' · '+t.local)
   clearFollowUp()
   el('query').value=''
+  el('query').disabled=inject;for(const b of el('ask').querySelectorAll('button'))b.disabled=inject
 }
 select.onchange=()=>{inject=false;render()}
 el('next').onclick=()=>{select.selectedIndex=(select.selectedIndex+1)%data.length;select.onchange()}
 el('fault').onclick=()=>{inject=!inject;render()}
-el('ask').hidden=location.protocol!=='http:'
+el('ask').hidden=false
+if(offline){
+  set('mode','Offline demo · Synthetic data')
+  set('tracelabel','Future AGI traceAI · recorded Node run')
+}
+set('scope',offline?'Runs here in your browser. Fixed checks and traces were recorded in Node.':'Each question runs locally. Only fixed scenarios have reference answers.')
+set('comparison',replay.naivePreviews+' incoming reports → '+replay.previews+' previews. One late report and two repeats are suppressed.')
+for(const packet of replay.rows){
+  row('packets',packet.at, packet.observed.events[0] || (packet.observed.reason==='out_of_order'?'Old report · hold':'Repeat · silent'))
+}
 let revision=0
 function clearFollowUp(){
   revision++
   set('response','')
+  set('draft','');el('handoff').hidden=true
 }
 el('query').oninput=clearFollowUp
+for(const button of el('choices').querySelectorAll('button')){
+  button.onclick=()=>{el('query').value=button.dataset.q;clearFollowUp();el('ask').requestSubmit()}
+}
 el('ask').onsubmit=async e=>{
   e.preventDefault()
+  clearFollowUp()
+  if(inject)return
   const index=select.selectedIndex,question=el('query').value.trim(),request=++revision
   if (!question) {set('response','Ask about this flight.');return}
   set('response','Checking this ticket…')
   try {
-    const resp=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({index,question})})
-    if (!resp.ok) throw Error('Follow-up unavailable')
-    const {decision:d,help,telemetry}=await resp.json()
+    let output
+    if(offline){
+      const first=data[index]
+      output=offline({...first.input,question,memory:first.memory??first.input.memory})
+    }else{
+      const resp=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({index,question})})
+      if (!resp.ok) throw Error('Follow-up unavailable')
+      output=await resp.json()
+    }
+    const {decision:d,help,telemetry,source}=output
     if (request!==revision) return
     set('response','')
     const result=(tag,text,cls='')=>{
@@ -105,11 +147,22 @@ el('ask').onsubmit=async e=>{
       el('response').append(node)
     }
     const cancelled=d.answer==='cancelled'
-    const prefix=(!cancelled && d.intent==='gate')?'Gate ':(!cancelled && d.intent==='time')?'Departure · ':''
-    if (d.answer===null) result('b','Answer withheld','withheld')
-    else result('b',prefix+(cancelled?'Flight cancelled':d.answer))
+    const prefix=(!cancelled && ['gate','ticketGate'].includes(d.intent))?'Gate ':(!cancelled && ['time','ticketTime'].includes(d.intent))?'Departure · ':''
+    if (d.answer===null) {
+      result('b','Answer withheld','withheld')
+      if (!['different_flight','invalid_input','no_match','ambiguous','invalid_memory'].includes(d.reason) &&
+          (d.reason!=='outside_scope'||help?.startsWith('Boarding time'))) {
+        const t=data[index].input.ticket
+        const detail=help?.startsWith('Boarding time')?'boarding time':d.intent==='gate'?'current departure gate':d.intent==='time'?'updated departure time':'flight status'
+        set('draft','Could you confirm the '+detail+' for '+(t.number?.toUpperCase().replace(/\s/g,'')||'the flight')+' from '+t.from+' to '+t.to+', scheduled for '+t.local+' ('+t.zone+')?')
+        el('handoff').hidden=false
+      }
+    }else {
+      result('span',source==='ticket'?'On the ticket · original':source==='schedule'?'Scheduled time':'Latest eligible report','source')
+      result('b',prefix+(cancelled?'Flight cancelled':d.answer))
+    }
     if (help) result('span',help)
-    result('span','New alerts: '+d.events.length+'  ·  traceAI '+telemetry.traceId.slice(0,12),'meta')
+    result('span','New alerts: '+d.events.length+(offline?' · Computed in this browser':'  ·  traceAI '+telemetry.traceId.slice(0,12)),'meta')
   } catch {if(request===revision) set('response','Local service unavailable.')}
 }
 render()
